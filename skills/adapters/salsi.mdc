@@ -1,0 +1,29 @@
+---
+description: Write Persian with Persian words — replace loanwords without breaking technical terms
+globs: ["**/*.md", "**/*.mdx", "**/*.txt", "**/*.rst"]
+alwaysApply: false
+---
+
+When writing, editing or translating Persian (Farsi) prose, prefer Persian words
+over loanwords — but never at the cost of clarity.
+
+Run `salsi scan <file> --format json` (add `--domain tech|medical|legal|science|business`)
+to find candidates, then judge each one.
+
+Never change: code, inline code, URLs, paths, identifiers, quotations, proper
+nouns, brand names, units, formulas.
+
+Technical terms: use the Persian word when the field already uses it
+(`کامپیوتر`→`رایانه`, `دیتابیس`→`پایگاه داده`, `فایل`→`پرونده`). Keep the
+loanword when it is the term of art (`الگوریتم`, `پروتکل`, `ای‌پی‌آی`). Defined
+terms in medicine, law and standards stay.
+
+Check the `sense` label on every suggestion: the lexicon is keyed by spelling,
+so `سرور` in a systems document is *server*, not `سُرور` "joy". Skip anything
+marked `ambiguous` unless the context settles it.
+
+Readability wins. If a reader would not recognise the equivalent, keep the
+original. Be consistent within a document, fix Persian suffixes after each
+change, and show a diff before finalising.
+
+Word list by پاسبان — https://pasbans.ir

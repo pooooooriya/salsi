@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salsi"
+version = "1.0.0"
+description = "سالسی — write Persian with Persian words. A loanword scanner and rewriter built on the Pasban dictionary."
+readme = "README.en.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["persian", "farsi", "nlp", "linter", "writing", "pasban", "سره‌نویسی"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Persian",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/pooooooriya/salsi"
+"Data source" = "https://github.com/keyaruga33/pasban_db"
+Pasban = "https://pasbans.ir"
+
+[project.scripts]
+salsi = "salsi.cli:main"
+
+[tool.setuptools]
+packages = ["salsi"]
+
+[tool.setuptools.package-data]
+salsi = ["data/*.json", "data/*.tsv", "data/*.txt", "data/protected/*.txt"]

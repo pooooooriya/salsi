@@ -1,0 +1,43 @@
+Open Database License (ODbL) v1.0
+=================================
+
+The contents of this directory form a DERIVED DATABASE of the Pasban dataset:
+
+    Pasban / پاسبان — https://pasbans.ir
+    Dataset release  — https://github.com/keyaruga33/pasban_db
+    Original licence — ODbL v1.0
+
+Pasban publish their database under the Open Database License v1.0, which
+permits copying and adapting it provided the source is cited and any adapted
+database is offered under the same licence. Both conditions are met here:
+
+  * ATTRIBUTION, everywhere it is used: "pasban / pasbans.ir"
+  * SHARE-ALIKE: this derived database is offered under ODbL v1.0
+  * KEEP OPEN: anything derived from it must remain under ODbL v1.0
+
+Full legal code: https://opendatacommons.org/licenses/odbl/1-0/
+
+WHAT IS DERIVED, AND WHAT IS NOT
+--------------------------------
+  lexicon.json      Pasban's words, parsed into structured senses. Derived.
+  curated.tsv       ~119 rows; 73 taken from Pasban, the rest chosen here where
+                    Pasban's suggestion is not used in modern writing. Derived.
+  naturalized.txt   Written for this project, but a judgement about Pasban's
+  protected/*.txt   entries, so covered here too for the avoidance of doubt.
+
+The SOFTWARE in this repository is MIT licensed; see the LICENSE file at the
+repository root. Text you produce with this tool is a "Produced Work" under
+ODbL: it needs the attribution notice, not the share-alike obligation.
+
+----------------------------------------------
+پارسی
+----------------------------------------------
+
+داده‌های این پوشه یک «پایگاه دادهٔ اقتباسی» از دادگان پاسبان است.
+
+پاسبان دادگانش را زیر پروانهٔ «پایگاه دادهٔ باز» (ODbL) نگارش ۱٫۰ آزاد کرده
+است؛ این پروانه نسخه‌برداری و دگرگونی را مجاز می‌داند، به شرط یادکرد سرچشمه و
+اینکه نسخهٔ اقتباسی هم زیر همان پروانه عرضه شود. هر دو شرط اینجا رعایت شده‌اند.
+
+نرم‌افزار این مخزن زیر پروانهٔ MIT است. متنی که با این ابزار می‌نویسید یک
+«فرآوردهٔ برخاسته» است: تنها یادکرد می‌خواهد، نه هم‌سان‌رسانی.

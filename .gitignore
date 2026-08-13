@@ -1,0 +1,14 @@
+# ابزارهای محلی — منتشر نمی‌شوند
+/_local/
+/data/
+
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store

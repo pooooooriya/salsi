@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سالسی — پارسی‌تر بنویس، بی‌آنکه چیزی خراب شود</title>
+<meta name="description" content="اسکیلی برای دستیارهای هوشمند و ابزار خط فرمان که وام‌واژه‌های نوشتهٔ فارسی را پیدا می‌کند و برابر پارسی‌شان را پیشنهاد می‌دهد — بی‌آنکه اصطلاح‌های تخصصی، نام‌های خاص و کد را خراب کند. واژگان از پاسبان.">
+<link rel="canonical" href="https://pooooooriya.github.io/salsi/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pooooooriya.github.io/salsi/">
+<meta property="og:title" content="سالسی — پارسی‌تر بنویس، بی‌آنکه چیزی خراب شود">
+<meta property="og:description" content="وام‌واژه‌ها را پیدا می‌کند، برابر پارسی می‌دهد، و اصطلاح‌های تخصصی، نام‌های خاص و کد را دست نمی‌زند. واژگان از پاسبان.">
+<meta property="og:image" content="https://pooooooriya.github.io/salsi/logo.svg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f6b4f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131409" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+<style>
+/* ── tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  --bg:#fbfaf7; --bg-alt:#f4f2ec; --surface:#fff; --line:#e6e1d8;
+  --ink:#191713; --ink-2:#4a453d; --muted:#736c62;
+  --accent:#0f6b4f; --accent-ink:#0b533d; --accent-soft:#e6f1ec;
+  --warn:#9c5a08; --code-bg:#f2f0eb;
+  --shadow:0 1px 2px rgba(25,23,19,.05), 0 8px 24px -12px rgba(25,23,19,.16);
+  --r:14px; --r-lg:20px;
+  --step--1:clamp(.82rem,.8rem + .1vw,.88rem);
+  --step-0:clamp(1rem,.97rem + .16vw,1.09rem);
+  --step-1:clamp(1.16rem,1.09rem + .34vw,1.38rem);
+  --step-2:clamp(1.38rem,1.24rem + .7vw,1.85rem);
+  --step-3:clamp(2.1rem,1.6rem + 2.4vw,3.4rem);
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#131409; --bg-alt:#191b10; --surface:#1b1d14; --line:#2e3125;
+    --ink:#eeebe2; --ink-2:#c3bfb2; --muted:#948e82;
+    --accent:#2f9c74; --accent-ink:#8ee0bd; --accent-soft:#152720;
+    --warn:#dda45a; --code-bg:#20221a;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; animation:none !important; }
+}
+
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Vazirmatn,"Vazirmatn RD","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:var(--step-0); line-height:2;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+.wrap { width:min(100% - 2.4rem, 900px); margin-inline:auto; }
+a { color:var(--accent-ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover { text-decoration-thickness:2px; }
+h1,h2,h3,h4 { line-height:1.45; font-weight:700; text-wrap:balance; }
+h2 { font-size:var(--step-2); margin:0 0 .5rem; letter-spacing:-.01em; }
+h3 { font-size:var(--step-1); margin:2.2rem 0 .5rem; }
+p { margin:0 0 1.15rem; color:var(--ink-2); }
+p strong, li strong { color:var(--ink); }
+img,svg { max-width:100%; height:auto; }
+
+code { background:var(--code-bg); padding:.14em .42em; border-radius:6px;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.85em;
+  direction:ltr; unicode-bidi:embed; display:inline-block; }
+pre { background:var(--code-bg); border:1px solid var(--line); border-radius:var(--r);
+  padding:1rem 1.15rem; overflow-x:auto; direction:ltr; text-align:left;
+  font-size:var(--step--1); line-height:1.8; margin:0 0 1.2rem;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+pre code { background:none; padding:0; font-size:inherit; display:inline; }
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+.hero { text-align:center; padding:clamp(3rem,9vw,5.5rem) 0 clamp(2rem,5vw,3rem);
+  background:radial-gradient(120% 90% at 50% -20%, var(--accent-soft) 0%, transparent 62%); }
+.hero .logo { width:clamp(76px,15vw,102px); filter:drop-shadow(0 10px 22px rgba(15,107,79,.22)); }
+.hero h1 { font-size:var(--step-3); margin:.5em 0 .08em; letter-spacing:-.03em; font-weight:800; }
+.hero .claim { font-size:var(--step-1); color:var(--ink); font-weight:600; margin:0 0 1.5rem; }
+
+.couplet { display:inline-block; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:1rem 1.9rem; margin:0 0 1.8rem; box-shadow:var(--shadow);
+  line-height:2.1; color:var(--ink); }
+.couplet b { color:var(--accent-ink); }
+.couplet cite { display:block; font-style:normal; font-size:var(--step--1);
+  color:var(--muted); margin-top:.35rem; }
+
+.cta { display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:.7rem 1.35rem;
+  border-radius:999px; font-weight:600; font-size:var(--step--1); text-decoration:none;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  transition:transform .14s ease, box-shadow .14s ease; }
+.btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); text-decoration:none; }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.stats { display:flex; gap:clamp(1.4rem,6vw,3rem); justify-content:center;
+  flex-wrap:wrap; margin-top:2.4rem; }
+.stats div { min-width:5.5rem; }
+.stats b { display:block; font-size:var(--step-2); color:var(--accent-ink);
+  line-height:1.25; font-weight:800; }
+.stats span { font-size:var(--step--1); color:var(--muted); }
+
+/* ── sections ───────────────────────────────────────────────────────────── */
+section { padding:clamp(2.6rem,7vw,4.2rem) 0; }
+section.tinted { background:var(--bg-alt); border-block:1px solid var(--line); }
+.kicker { font-size:var(--step--1); color:var(--accent-ink); font-weight:700;
+  letter-spacing:.04em; margin:0 0 .3rem; }
+.lead { font-size:var(--step-1); line-height:1.85; color:var(--ink-2); margin-bottom:1.8rem; }
+
+.grid { display:grid; gap:1rem; }
+@media (min-width:700px) { .grid.two { grid-template-columns:repeat(2,1fr); } }
+.card { background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:1.4rem 1.5rem; }
+.card h3 { margin:0 0 .5rem; font-size:var(--step-0); }
+.card p { margin:0; font-size:var(--step--1); line-height:1.9; }
+.n { display:inline-flex; width:1.75rem; height:1.75rem; border-radius:8px;
+  background:var(--accent-soft); color:var(--accent-ink);
+  align-items:center; justify-content:center; font-weight:800; font-size:.9rem; }
+.card .n { margin-bottom:.7rem; }
+
+.tbl { overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-lg);
+  background:var(--surface); -webkit-overflow-scrolling:touch; margin:0 0 1.3rem; }
+table { width:100%; border-collapse:collapse; font-size:var(--step--1); min-width:26rem; }
+th,td { text-align:right; padding:.85rem 1rem; border-bottom:1px solid var(--line);
+  vertical-align:top; line-height:1.8; }
+th { font-weight:700; color:var(--muted); font-size:.78rem; letter-spacing:.02em; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:0; }
+.bad { color:var(--warn); font-weight:700; white-space:nowrap; }
+
+.term { background:#14150e; border:1px solid #2b2e22; border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--shadow); margin:0 0 1.3rem; }
+.term .bar { display:flex; gap:.42rem; padding:.7rem .95rem; border-bottom:1px solid #2b2e22; }
+.term .bar i { width:10px; height:10px; border-radius:50%; background:#3b3f30; }
+.term .out { padding:1rem 1.15rem; color:#dfe4d2; font-size:var(--step--1); line-height:1.9; }
+/* Each field is its own cell. A <pre> cannot hold this layout: the line mixes
+   Persian and Latin, so the bidi algorithm reorders the columns and the
+   alignment collapses. A grid pins every field where it belongs. */
+.term .cmd { direction:ltr; text-align:left; color:#9aa189; margin-bottom:.9rem;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; overflow-x:auto; white-space:nowrap; }
+.term .cmd b { color:#dfe4d2; font-weight:400; }
+.term .row { display:grid; grid-template-columns:1.1rem minmax(0,7.5rem) 1rem minmax(0,9rem) 1fr;
+  gap:.55rem; align-items:baseline; padding:.16rem 0; }
+.term .row .pos { color:#6b7160; font-size:.78em; }
+.term .w { color:#dfe4d2; }
+.term .s { color:#9fe3bf; }
+.term .ok { color:#7ed6a5; } .term .q { color:#e5b667; }
+.term .ar { color:#868c76; }
+.term .tag { justify-self:start; font-size:.72em; color:#7ed6a5; border:1px solid #2f5a45;
+  border-radius:999px; padding:0 .5rem; white-space:nowrap; }
+.term .cm { color:#6b7160; margin:1rem 0 0; font-size:.92em; line-height:1.8; }
+@media (max-width:520px) {
+  .term .row { grid-template-columns:1rem minmax(0,1fr) .9rem minmax(0,1fr); }
+  .term .row .tag { display:none; }
+}
+
+.levels { display:grid; gap:.9rem; }
+@media (min-width:760px) { .levels { grid-template-columns:repeat(3,1fr); } }
+.lv { background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:1.2rem 1.3rem; }
+.lv.now { border-color:var(--accent); background:var(--accent-soft); box-shadow:var(--shadow); }
+.lv .tag { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.05em;
+  color:var(--accent-ink); background:var(--bg); border:1px solid var(--line);
+  padding:.1rem .55rem; border-radius:999px; margin-bottom:.55rem; }
+.lv h4 { margin:0 0 .3rem; font-size:var(--step-0); }
+.lv p { margin:0; font-size:var(--step--1); color:var(--muted); line-height:1.85; }
+
+.note { border-inline-start:3px solid var(--accent); background:var(--accent-soft);
+  padding:.95rem 1.2rem; border-radius:var(--r); margin:1.4rem 0 0;
+  font-size:var(--step--1); line-height:1.9; }
+.note p { margin:0; color:var(--ink-2); }
+
+.pasban { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:1.8rem 1.6rem; text-align:center; box-shadow:var(--shadow); margin-bottom:1.6rem; }
+.pasban .big { font-size:var(--step-1); font-weight:700; color:var(--ink); margin-bottom:.7rem; }
+.links { margin:0; display:flex; gap:1.1rem; justify-content:center; flex-wrap:wrap;
+  font-size:var(--step--1); }
+
+footer { border-top:1px solid var(--line); padding:2.4rem 0 3.2rem; text-align:center;
+  color:var(--muted); font-size:var(--step--1); }
+footer .links { margin-bottom:.7rem; }
+footer p { color:var(--muted); margin:0; }
+
+@media (max-width:480px) {
+  body { line-height:1.9; }
+  .couplet { padding:.9rem 1.2rem; }
+  .cta .btn { width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.svg" width="102" height="102" alt="سالسی">
+    <h1>سالسی</h1>
+    <p class="claim">پارسی‌تر بنویس، بی‌آنکه چیزی خراب شود.</p>
+
+    <div class="couplet">
+      بسی رنج بردم در این <b>سال سی</b><br>
+      عجم زنده کردم بدین پارسی
+      <cite>فردوسی</cite>
+    </div>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/pooooooriya/salsi">دریافت از گیت‌هاب</a>
+      <a class="btn" href="#install">نصب</a>
+      <a class="btn" href="https://pasbans.ir">پاسبان</a>
+    </div>
+
+    <div class="stats">
+      <div><b>۲۰٬۰۷۱</b><span>واژه</span></div>
+      <div><b>۷</b><span>ابزار</span></div>
+      <div><b>۰</b><span>وابستگی</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="lead">
+      سالسی یک <strong>اسکیل</strong> برای دستیارهای هوشمند است — کلاد، کدکس،
+      کرسر و هر چیز دیگر — به‌همراه یک ابزار خط فرمان. وام‌واژه‌های نوشتهٔ شما
+      را پیدا می‌کند و برابر پارسی‌شان را پیشنهاد می‌دهد،
+      <strong>بی‌آنکه اصطلاح‌های تخصصی، نام‌های خاص و کد را خراب کند.</strong>
+    </p>
+
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="out">
+        <div class="cmd">$ <b>salsi scan نوشتار.md --domain tech</b></div>
+
+        <div class="row"><span class="ok">✓</span><bdi class="w">سیستم</bdi><span class="ar">←</span><bdi class="s">سامانه</bdi><span class="tag">امن</span></div>
+        <div class="row"><span class="ok">✓</span><bdi class="w">سرور</bdi><span class="ar">←</span><bdi class="s">کارساز</bdi><span class="tag">امن</span></div>
+        <div class="row"><span class="ok">✓</span><bdi class="w">فایل‌های</bdi><span class="ar">←</span><bdi class="s">پرونده‌های</bdi><span class="tag">امن</span></div>
+        <div class="row"><span class="ok">✓</span><bdi class="w">دانلود کنید</bdi><span class="ar">←</span><bdi class="s">بارگیری کنید</bdi><span class="tag">امن</span></div>
+        <div class="row"><span class="q">؟</span><bdi class="w">کانفیگ</bdi><span class="ar">←</span><bdi class="s">پیکربندی</bdi><span></span></div>
+
+        <p class="cm">بلوک کد، کد درون‌خطی، نشانی، نقل‌قول و «الگوریتم» را اصلاً نشان نداد — چون نباید عوض شوند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="wrap">
+    <p class="kicker">مسئله</p>
+    <h2>چرا جای‌گزینی ساده کار نمی‌کند</h2>
+    <p>
+      اگر واژه‌به‌واژه از روی فرهنگ لغت جای‌گزین کنید، متن خراب می‌شود.
+      این‌ها نمونه‌های واقعی از همین واژه‌نامه‌اند:
+    </p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>در متن</th><th>جای‌گزینی ساده‌لوحانه</th><th>چه شد</th></tr></thead>
+        <tbody>
+          <tr><td><code>سرور</code> در نوشتار فنی</td><td class="bad">شادمانی</td>
+              <td>فرهنگ بر پایهٔ املا کلید خورده؛ «سُرور» و <code>server</code> یک‌شکل نوشته می‌شوند</td></tr>
+          <tr><td><code>الگوریتم</code></td><td class="bad">روال‌واره</td>
+              <td>اصطلاح فنی است؛ برگرداندنش متن را کم‌دقت‌تر می‌کند</td></tr>
+          <tr><td><code>کیبورد</code></td><td class="bad">تخته‌مدنگ</td>
+              <td>درست است، ولی کسی نمی‌شناسدش</td></tr>
+          <tr><td><code>خانه‌ای</code></td><td class="bad">سرایای</td>
+              <td>پسوند فارسی با واژهٔ نو شکل عوض می‌کند</td></tr>
+          <tr><td><code>دانلود کنید</code></td><td class="bad">بارگیری کردن</td>
+              <td>صرف فعل باید بماند، نه مصدر</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>سه لایه‌ای که دقیقاً همین‌ها را می‌گیرد</h3>
+
+    <div class="grid two">
+      <div class="card">
+        <span class="n">۱</span>
+        <h3>موتوری که فارسی را می‌فهمد</h3>
+        <p>
+          نیم‌فاصله، گونه‌های عربی حروف، اعراب، پسوندهای صرفی، عبارت‌های
+          چندواژه‌ای و فعل‌های مرکب. <code>فایل‌هایمان</code>،
+          <code>فایل ها</code> و <code>فایلها</code> همه به یک سرواژه می‌رسند —
+          و پسوند برای واژهٔ <strong>نو</strong> بازساخته می‌شود، نه کپی از قدیم.
+        </p>
+      </div>
+      <div class="card">
+        <span class="n">۲</span>
+        <h3>لایه‌های محافظت</h3>
+        <p>
+          بلوک کد، کد درون‌خطی، نشانی، نقل‌قول، برچسب HTML، لاتک و front matter
+          هرگز دست نمی‌خورند. واژگان تخصصی هم به تفکیک حوزه محافظت می‌شوند:
+          <code>tech</code>، <code>medical</code>، <code>legal</code>،
+          <code>science</code>، <code>business</code>.
+        </p>
+      </div>
+    </div>
+
+    <h3>۳. سه سطح صریح</h3>
+    <p>چون «فارسی‌تر» یک عدد نیست:</p>
+
+    <div class="levels">
+      <div class="lv">
+        <span class="tag">safe</span>
+        <h4>۱۱۹ ردیف حل‌شده</h4>
+        <p>خودکارسازی، CI، وقتی نمی‌توانید بازبینی کنید.</p>
+      </div>
+      <div class="lv now">
+        <span class="tag">standard — پیش‌فرض</span>
+        <h4>جز جاافتاده‌ها و محافظت‌شده‌ها</h4>
+        <p>ویرایش عادی با بازبینی.</p>
+      </div>
+      <div class="lv">
+        <span class="tag">pure</span>
+        <h4>همهٔ ۲۰٬۰۷۱ سرواژه</h4>
+        <p>سره‌نویسی کامل، فقط وقتی خواسته شود.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>
+        <strong>تنها <code>safe</code> بدون داوری انسان اعمال می‌شود.</strong>
+        باقی، پیشنهاد است نه تصمیم — و اسکیل به دستیار می‌گوید پیشنهادِ ناآشنا
+        را رد کند. در یک نوشتار فنی، بیشتر یافته‌ها <em>باید</em> رد شوند.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="kicker">شروع</p>
+    <h2>نصب</h2>
+
+    <pre><code>git clone https://github.com/pooooooriya/salsi
+cd salsi
+./install.sh</code></pre>
+
+    <p>
+      نصب‌کننده خودش پیدا می‌کند چه ابزارهایی روی دستگاهتان هست و می‌پرسد.
+      <strong>نیازی به <code>pip</code> نیست</strong>: هر اسکیلی که نصب می‌شود،
+      موتور و هر ۲۰٬۰۷۱ واژه را با خودش می‌برد. تنها نیازش پایتون ۳٫۱۰ است.
+    </p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>ابزار</th><th>جای نصب</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code</td><td><code>~/.claude/skills/salsi/</code></td></tr>
+          <tr><td>Claude.ai / Desktop</td><td><code>./install.sh --bundle ./dist</code> و بارگذاری پوشه</td></tr>
+          <tr><td>Codex</td><td>افزوده می‌شود به <code>AGENTS.md</code></td></tr>
+          <tr><td>Cursor</td><td><code>.cursor/rules/salsi.mdc</code></td></tr>
+          <tr><td>Windsurf · Cline · Continue · Zed</td><td>پرونده‌های <code>skills/adapters/</code></td></tr>
+          <tr><td>هر چیز دیگر</td><td><code>skills/adapters/PROMPT.md</code> در پرامپت سامانه</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>پس از نصب</h3>
+    <p>
+      کافی است به دستیارتان بگویید «این متن را پارسی‌تر کن» یا «سره‌نویسی کن».
+      اسکیل خودش فعال می‌شود، متن را بررسی می‌کند، و
+      <strong>پیش از اعمال، تفاوت‌ها را نشانتان می‌دهد</strong>.
+    </p>
+
+    <h3>یا مستقیم با خط فرمان</h3>
+    <pre><code>salsi scan نوشتار.md --domain tech
+salsi apply نوشتار.md --diff        # فقط ردیف‌های امن
+salsi lookup سرور                   # پاسبان چه می‌دهد، و در کدام معنا
+salsi scan docs/**/*.md --level safe --strict   # برای CI</code></pre>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="wrap">
+    <p class="kicker">سرچشمه</p>
+    <h2>واژگان از پاسبان است</h2>
+
+    <div class="pasban">
+      <p class="big">هر واژه و هر برابر پارسی در سالسی، کار <a href="https://pasbans.ir">پاسبان</a> است.</p>
+      <p style="font-size:var(--step--1)">
+        پاسبان یک کار مردمی برای نگهبانی از زبان پارسی است: گنجینه‌ای از بیش از
+        بیست هزار وام‌واژه با برابرهای پارسی‌شان. سال‌ها زمان برده و دستاورد
+        آن‌هاست. سالسی تنها راهی برای به‌کارگیری آن است.
+      </p>
+      <p class="links">
+        <a href="https://pasbans.ir">تارنما</a>
+        <a href="https://github.com/keyaruga33/pasban_db">دادگان</a>
+        <a href="https://t.me/PasbanParsi">تلگرام</a>
+      </p>
+    </div>
+
+    <p>
+      پاسبان دادگانش را زیر پروانهٔ
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL v1.0</a>
+      منتشر کرده است. سالسی هر سه شرط آن را رعایت می‌کند:
+      <strong>یادکرد</strong> سرچشمه، <strong>هم‌سان‌رسانی</strong>
+      (کل <code>salsi/data/</code> زیر ODbL است) و <strong>گشوده‌ماندن</strong>.
+    </p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>چه چیزی</th><th>پروانه</th></tr></thead>
+        <tbody>
+          <tr><td>نرم‌افزار سالسی</td><td>MIT</td></tr>
+          <tr><td><code>salsi/data/**</code></td><td>ODbL v1.0</td></tr>
+          <tr><td>متنی که با سالسی می‌نویسید</td><td>«فرآوردهٔ برخاسته» — فقط یادکرد پاسبان</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:var(--step--1)">
+      یعنی مقاله یا مستنداتی که با سالسی می‌نویسید ODbL نمی‌شود؛ تنها کافی است
+      پاسبان را یاد کنید.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">نام</p>
+    <h2>چرا سالسی</h2>
+    <p>
+      از بیت فردوسی — آن <strong>سی سال</strong> رنجی که برد تا پارسی زنده
+      بماند. نشانِ سالسی هم حرف «س» است، با سه دندانه‌ای که همان «سی» است.
+      این ابزار کار بسیار کوچک‌تری می‌کند، در همان راه.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="links">
+      <a href="https://github.com/pooooooriya/salsi">گیت‌هاب</a>
+      <a href="https://github.com/pooooooriya/salsi/blob/main/ATTRIBUTION.md">سپاس‌نامه</a>
+      <a href="https://github.com/pooooooriya/salsi/blob/main/CONTRIBUTING.md">همکاری</a>
+    </p>
+    <p>نرم‌افزار زیر MIT · داده زیر ODbL v1.0 — واژگان: <a href="https://pasbans.ir">pasban / pasbans.ir</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: tests
+        run: python -m unittest discover tests -v
+
+  bundle:
+    # The skill has to work with nothing installed — that is its whole promise.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: build a self-contained skill
+        run: ./install.sh --bundle ./dist
+      - name: it runs with no pip install
+        run: |
+          printf 'این سیستم روی سرور است.\n' > /tmp/t.md
+          ./dist/bin/salsi info
+          ./dist/bin/salsi scan /tmp/t.md --no-color
+      - name: the reference table is in sync with curated.tsv
+        run: |
+          python3 scripts/build_reference.py
+          git diff --exit-code skills/salsi/reference/core-words.md
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install .
+      - run: salsi info

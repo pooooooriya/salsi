@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="سالسی">
+  <title>سالسی</title>
+  <!--
+    The mark is the Persian letter «س» pared down to its two moves: three teeth
+    and the bowl that sweeps beneath them. «س» opens the name سالسی, and its
+    three teeth stand for «سی» — the thirty years of Ferdowsi's couplet.
+
+    Drawn as paths, never as <text>: a logo must not depend on the fonts a
+    viewer happens to have.
+  -->
+  <defs>
+    <linearGradient id="salsi-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15855f"/>
+      <stop offset="1" stop-color="#0a5741"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="116" height="116" rx="32" fill="url(#salsi-tile)"/>
+  <rect x="11" y="11" width="98" height="98" rx="25" fill="none"
+        stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"/>
+
+  <g stroke="#f6fbf8" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M90 60 V41"/>
+    <path d="M72 60 V37"/>
+    <path d="M54 60 V41"/>
+    <path d="M90 60 H54 C37 60 28 69 28 78 C28 87 38 92 49 89"/>
+  </g>
+</svg>
