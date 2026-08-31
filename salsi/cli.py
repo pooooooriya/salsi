@@ -5,6 +5,7 @@
     salsi apply article.md                # rewrite the settled ones only
     salsi lookup سیستم                    # what does Pasban offer?
     salsi domains                         # which protection profiles exist
+    salsi serve                           # local web UI (http://127.0.0.1:8765)
 
 The default level is ``standard``: skip words already naturalised in everyday
 Persian, skip protected terminology, offer everything else. ``--level safe``
@@ -207,6 +208,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     info = sub.add_parser("info", parents=[common], help="وضعیت نصب و داده")
     info.set_defaults(func=cmd_info)
+
+    from .web import build_serve_parser
+
+    build_serve_parser(sub)
     return parser
 
 
