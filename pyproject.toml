@@ -33,4 +33,4 @@ salsi = "salsi.cli:main"
 packages = ["salsi"]
 
 [tool.setuptools.package-data]
-salsi = ["data/*.json", "data/*.tsv", "data/*.txt", "data/protected/*.txt"]
+salsi = ["data/*.json", "data/*.tsv", "data/*.txt", "data/protected/*.txt", "ui/*.html"]

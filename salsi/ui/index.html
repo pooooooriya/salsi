@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سالسی — ویرایشگر</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --bg-alt: #f4f2ec;
+      --surface: #fff;
+      --line: #e6e1d8;
+      --ink: #191713;
+      --ink-2: #4a453d;
+      --muted: #736c62;
+      --accent: #0f6b4f;
+      --accent-ink: #0b533d;
+      --accent-soft: #e6f1ec;
+      --warn: #9c5a08;
+      --warn-soft: #f7efe3;
+      --safe: #0f6b4f;
+      --safe-soft: #e6f1ec;
+      --skip: #736c62;
+      --r: 12px;
+      --shadow: 0 1px 2px rgba(25, 23, 19, .05), 0 8px 24px -12px rgba(25, 23, 19, .16);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131409;
+        --bg-alt: #191b10;
+        --surface: #1b1d14;
+        --line: #2e3125;
+        --ink: #eeebe2;
+        --ink-2: #c3bfb2;
+        --muted: #948e82;
+        --accent: #2f9c74;
+        --accent-ink: #8ee0bd;
+        --accent-soft: #152720;
+        --warn: #dda45a;
+        --warn-soft: #2a2418;
+        --safe: #2f9c74;
+        --safe-soft: #152720;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .7);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    select,
+    textarea,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-ink);
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1.25rem;
+      padding: .9rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    header .brand {
+      display: flex;
+      align-items: baseline;
+      gap: .55rem;
+      margin-inline-end: auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--accent-ink);
+    }
+
+    header .tag {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+    }
+
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      color: var(--ink-2);
+      font-size: .85rem;
+    }
+
+    .controls select,
+    .controls input[type="text"] {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .35rem .55rem;
+      color: var(--ink);
+      min-width: 6.5rem;
+    }
+
+    .controls input[type="text"] {
+      min-width: 8rem;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: .45rem 1rem;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+    }
+
+    .btn.sm {
+      padding: .28rem .7rem;
+      font-size: .8rem;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 0;
+      min-height: 0;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .pane:first-child {
+      border-inline-start: none;
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .65rem 1rem;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      font-size: .85rem;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .pane-head .stats {
+      margin-inline-start: auto;
+      display: flex;
+      gap: .55rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .pane-head .stats b {
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .1rem .5rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .chip.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    textarea#source {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      resize: none;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 2;
+      outline: none;
+      min-height: 280px;
+    }
+
+    #preview {
+      flex: 1;
+      overflow: auto;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 2;
+      display: none;
+    }
+
+    #preview.mark .hit {
+      border-radius: 4px;
+      padding: 0 .15em;
+      cursor: pointer;
+    }
+
+    #preview.mark .hit.safe {
+      background: color-mix(in srgb, var(--safe) 22%, transparent);
+    }
+
+    #preview.mark .hit.judge {
+      background: color-mix(in srgb, var(--warn) 28%, transparent);
+    }
+
+    #preview.mark .hit.accepted {
+      background: color-mix(in srgb, var(--safe) 45%, transparent);
+      outline: 1px solid var(--safe);
+    }
+
+    #preview.mark .hit.skipped {
+      background: color-mix(in srgb, var(--muted) 18%, transparent);
+      color: var(--muted);
+      outline: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+    }
+
+    #preview.mark .hit.active {
+      outline: 2px solid var(--accent);
+    }
+
+    #findings {
+      flex: 1;
+      overflow: auto;
+      background: var(--bg);
+      padding: .6rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .empty {
+      margin: 2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: .75rem .9rem;
+      transition: border-color .12s ease, opacity .12s ease;
+    }
+
+    .finding.skipped {
+      opacity: .72;
+      border-style: dashed;
+      background: color-mix(in srgb, var(--muted) 8%, var(--surface));
+    }
+
+    .finding.accepted {
+      border-color: var(--safe);
+    }
+
+    .finding.active {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .finding.done .actions .btn.primary {
+      display: none;
+    }
+
+    .finding .actions .btn.all {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+    }
+
+    .finding .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .4rem .7rem;
+      margin-bottom: .45rem;
+    }
+
+    .finding .surface {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .finding .meta {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .finding .context {
+      color: var(--ink-2);
+      font-size: .82rem;
+      margin: .2rem 0 .55rem;
+      line-height: 1.7;
+    }
+
+    .sug {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: .55rem;
+    }
+
+    .sug button {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: .25rem .7rem;
+      color: var(--ink);
+      font-size: .85rem;
+    }
+
+    .sug button:hover {
+      border-color: var(--accent);
+    }
+
+    .sug button.picked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .sug .sense {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .finding .actions {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: .82rem;
+      color: var(--muted);
+      padding: 0 .25rem;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: .65rem 1rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      align-items: center;
+    }
+
+    .footer-bar .status {
+      margin-inline-start: auto;
+    }
+
+    .credit {
+      padding: .55rem 1.25rem .85rem;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--bg-alt);
+      line-height: 1.7;
+    }
+
+    .credit a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .credit a:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 50%;
+      left: auto;
+      transform: translate(50%, calc(100% + 2rem));
+      background: var(--ink);
+      color: var(--bg);
+      padding: .55rem 1.1rem;
+      border-radius: 999px;
+      font-size: .88rem;
+      transition: transform .22s ease, opacity .22s ease, visibility .22s ease;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      max-width: min(90vw, 28rem);
+      text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .toast.show {
+      transform: translate(50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>سالسی</h1>
+        <span class="tag">پارسی‌تر بنویس</span>
+      </div>
+      <div class="controls">
+        <label>سطح
+          <select id="level">
+            <option value="safe">امن</option>
+            <option value="standard" selected>استاندارد</option>
+            <option value="pure">سره</option>
+          </select>
+        </label>
+        <label>حوزه
+          <select id="domain">
+            <option value="" selected>—</option>
+            <option value="tech">فنی</option>
+            <option value="medical">پزشکی</option>
+            <option value="legal">حقوقی</option>
+            <option value="science">علوم</option>
+            <option value="business">کسب‌وکار</option>
+          </select>
+        </label>
+        <label>موضوع
+          <input id="topic" type="text" placeholder="مثلاً رایانه" autocomplete="off">
+        </label>
+        <button class="btn primary" id="scanBtn">پویش</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="pane">
+        <div class="pane-head">
+          <span id="paneLabel">متن</span>
+          <div class="stats" id="stats" hidden>
+            <span class="chip" id="statSafe"></span>
+            <span class="chip warn" id="statJudge"></span>
+          </div>
+        </div>
+        <textarea id="source" placeholder="متن فارسی را اینجا بنویسید یا بچسبانید…" spellcheck="false"></textarea>
+        <div id="preview" class="mark" aria-live="polite"></div>
+        <div class="footer-bar">
+          <button class="btn ghost sm" id="loadDemo">نمونه</button>
+          <button class="btn ghost sm" id="toggleView" hidden>ویرایش متن</button>
+          <button class="btn sm" id="copyBtn" hidden>کپی نتیجه</button>
+          <button class="btn primary sm" id="applyBtn" hidden>اعمال انتخاب‌ها</button>
+          <span class="status" id="status"></span>
+        </div>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          یافته‌ها
+          <div class="stats">
+            <button class="btn ghost sm" id="acceptSafe" hidden>پذیرش همهٔ امن</button>
+            <button class="btn ghost sm" id="skipAll" hidden>رد همه</button>
+          </div>
+        </div>
+        <div id="findings">
+          <div class="empty">پس از پویش، پیشنهادها اینجا می‌آیند.<br>فقط ردیف‌های «امن» بدون داوری اعمال می‌شوند.</div>
+        </div>
+      </section>
+    </main>
+    <footer class="credit">
+      واژگان از
+      <a href="https://pasbans.ir" target="_blank" rel="noopener">پاسبان</a>
+      · ساخته‌شده توسط پوریا
+      <a href="https://github.com/pooooooriya/salsi" target="_blank" rel="noopener">Github</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" dir="rtl" lang="fa"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const source = $("source");
+    const preview = $("preview");
+    const findingsEl = $("findings");
+    const statusEl = $("status");
+    const toast = $("toast");
+
+    let findings = [];
+    let decisions = {}; // id -> { action: 'accept'|'skip', text }
+    let picks = {};     // id -> selected suggestion text (before accept)
+    let originalText = "";
+    let showingPreview = false;
+
+    const DEMO = `# راه‌اندازی سیستم مانیتورینگ
+
+برای اینکه بتوانید این پروژه را روی سرور پروداکشن دیپلوی کنید، اول باید
+فایل‌های کانفیگ را دانلود کنید و در فولدر اصلی قرار دهید. سپس با داکر
+یک کانتینر بسازید.
+
+\`\`\`bash
+docker run -d --name app -p 8080:80 nginx
+\`\`\`
+
+پسورد دیتابیس نباید داخل کد باشد؛ آن را در فایل \`.env\` بگذارید. لینک
+مستندات کامل در https://example.com/docs است.
+
+سیستم به‌صورت اتوماتیک بک‌آپ می‌گیرد. اگر ارور دیدید، لاگ‌ها را در
+داشبورد مانیتورینگ چک کنید. تیم ما هر هفته یک آپدیت ریلیز می‌کند و
+فیدبک شما را از طریق ایمیل دریافت می‌کند.`;
+
+    function toastMsg(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.classList.remove("show");
+        toast._t = setTimeout(() => { toast.textContent = ""; }, 200);
+      }, 900);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function setStatus(msg) { statusEl.textContent = msg || ""; }
+
+    function isDone(id) {
+      const a = decisions[id]?.action;
+      return a === "accept" || a === "skip";
+    }
+
+    /** Undecided first (scan order), then decided (accept/skip order preserved). */
+    function orderedFindings() {
+      const pending = [];
+      const done = [];
+      for (const f of findings) {
+        (isDone(f.id) ? done : pending).push(f);
+      }
+      return [...pending, ...done];
+    }
+
+    function groupKey(f) {
+      return f.lemma || f.surface;
+    }
+
+    function peersOf(f, { pendingOnly = true } = {}) {
+      const key = groupKey(f);
+      return findings.filter((x) => {
+        if (groupKey(x) !== key) return false;
+        if (pendingOnly && isDone(x.id)) return false;
+        return true;
+      });
+    }
+
+    function pickFor(f) {
+      if (picks[f.id]) return picks[f.id];
+      if (decisions[f.id]?.action === "accept") return decisions[f.id].text;
+      return f.suggestions[0]?.text || null;
+    }
+
+    /** Map a chosen suggestion from one finding onto a peer (same lemma). */
+    function replacementForPeer(peer, fromFinding, chosenText) {
+      const chosen = fromFinding.suggestions.find((s) => s.text === chosenText);
+      if (!chosen) return chosenText;
+      const byBase = peer.suggestions.find((s) => s.base === chosen.base);
+      if (byBase) return byBase.text;
+      const byText = peer.suggestions.find((s) => s.text === chosenText);
+      if (byText) return byText.text;
+      return peer.suggestions[0]?.text || chosenText;
+    }
+
+    function acceptOne(f, text) {
+      if (!text) return;
+      picks[f.id] = text;
+      decisions[f.id] = { action: "accept", text };
+    }
+
+    function skipOne(f) {
+      decisions[f.id] = { action: "skip", text: f.surface };
+    }
+
+    function refreshAfterDecide() {
+      renderFindings();
+      showPreview();
+      findingsEl.scrollTop = 0;
+    }
+
+    async function scan() {
+      const text = source.value;
+      if (!text.trim()) {
+        toastMsg("متنی وارد کنید");
+        return;
+      }
+      if (findings.length > 0 || Object.keys(decisions).length > 0) {
+        const ok = window.confirm(
+          "پویش دوباره همهٔ پذیرش‌ها و ردها را پاک می‌کند. ادامه می‌دهید؟"
+        );
+        if (!ok) return;
+      }
+      $("scanBtn").disabled = true;
+      setStatus("در حال پویش…");
+      try {
+        const domain = $("domain").value;
+        const body = {
+          text,
+          level: $("level").value,
+          topic: $("topic").value.trim() || null,
+          domains: domain ? [domain] : [],
+          markdown: true,
+        };
+        const res = await fetch("/api/scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        originalText = text;
+        findings = data.findings.map((f, i) => ({ ...f, id: i }));
+        decisions = {};
+        picks = {};
+        // Pre-select curated suggestions, but leave them pending so they stay on top
+        // until the user confirms (or uses «پذیرش همهٔ امن»).
+        for (const f of findings) {
+          if (f.level === "curated" && f.suggestions[0]) {
+            picks[f.id] = f.suggestions[0].text;
+          }
+        }
+        renderFindings();
+        showPreview();
+        const safe = findings.filter((f) => f.level === "curated").length;
+        const judge = findings.length - safe;
+        $("stats").hidden = false;
+        $("statSafe").textContent = `${safe} امن`;
+        $("statJudge").textContent = `${judge} نیازمند داوری`;
+        $("acceptSafe").hidden = safe === 0;
+        $("skipAll").hidden = findings.length === 0;
+        $("applyBtn").hidden = findings.length === 0;
+        $("copyBtn").hidden = true;
+        $("toggleView").hidden = false;
+        setStatus(findings.length ? `${findings.length} یافته` : "چیزی پیدا نشد");
+        if (!findings.length) toastMsg("وام‌واژه‌ای پیدا نشد");
+      } catch (err) {
+        setStatus("خطا");
+        toastMsg("پویش ناموفق بود");
+        console.error(err);
+      } finally {
+        $("scanBtn").disabled = false;
+      }
+    }
+
+    function renderFindings() {
+      if (!findings.length) {
+        findingsEl.innerHTML = `<div class="empty">چیزی برای جای‌گزینی پیدا نشد.</div>`;
+        return;
+      }
+      findingsEl.innerHTML = "";
+      for (const f of orderedFindings()) {
+        const d = decisions[f.id];
+        const selected = pickFor(f);
+        const card = document.createElement("div");
+        card.className = "finding";
+        card.dataset.id = f.id;
+        if (d?.action === "accept") card.classList.add("accepted", "done");
+        if (d?.action === "skip") card.classList.add("skipped", "done");
+
+        const levelLabel = f.level === "curated" ? "امن" : "داوری";
+        const levelClass = f.level === "curated" ? "chip" : "chip warn";
+        const amb = f.ambiguous ? ` · چندمعنا` : "";
+        const pendingPeers = peersOf(f, { pendingOnly: true });
+        const showReplaceAll = !isDone(f.id) && pendingPeers.length > 1;
+
+        card.innerHTML = `
+      <div class="top">
+        <span class="surface">${escapeHtml(f.surface)}</span>
+        <span class="${levelClass}">${levelLabel}</span>
+        <span class="meta">${f.line}:${f.column}${amb}${f.inflected ? " · صرف‌شده" : ""}${pendingPeers.length > 1 ? ` · ${pendingPeers.length} مورد` : ""
+          }</span>
+      </div>
+      <div class="context">… ${escapeHtml(f.context)} …</div>
+      <div class="sug"></div>
+      <div class="actions"></div>`;
+
+        const sug = card.querySelector(".sug");
+        f.suggestions.forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          if (selected === s.text) b.classList.add("picked");
+          b.innerHTML = `${escapeHtml(s.text)}${s.curated ? " ✓" : ""}${s.sense ? ` <span class="sense">${escapeHtml(s.sense)}</span>` : ""
+            }`;
+          b.addEventListener("click", () => {
+            picks[f.id] = s.text;
+            if (d?.action === "accept") {
+              decisions[f.id] = { action: "accept", text: s.text };
+            }
+            renderFindings();
+            showPreview();
+          });
+          sug.appendChild(b);
+        });
+
+        const actions = card.querySelector(".actions");
+        if (!isDone(f.id)) {
+          const acceptBtn = document.createElement("button");
+          acceptBtn.className = "btn sm primary";
+          acceptBtn.textContent = "پذیرش";
+          acceptBtn.addEventListener("click", () => {
+            const text = pickFor(f);
+            if (!text) return;
+            acceptOne(f, text);
+            refreshAfterDecide();
+          });
+          actions.appendChild(acceptBtn);
+
+          if (showReplaceAll) {
+            const allBtn = document.createElement("button");
+            allBtn.className = "btn sm all";
+            allBtn.textContent = `جایگزینی همه (${pendingPeers.length})`;
+            allBtn.addEventListener("click", () => {
+              const text = pickFor(f);
+              if (!text) return;
+              for (const peer of pendingPeers) {
+                acceptOne(peer, replacementForPeer(peer, f, text));
+              }
+              toastMsg(`${pendingPeers.length} مورد پذیرفته شد`);
+              refreshAfterDecide();
+            });
+            actions.appendChild(allBtn);
+          }
+
+          const skipBtn = document.createElement("button");
+          skipBtn.className = "btn sm ghost";
+          skipBtn.textContent = "رد";
+          skipBtn.addEventListener("click", () => {
+            skipOne(f);
+            refreshAfterDecide();
+          });
+          actions.appendChild(skipBtn);
+
+          if (showReplaceAll) {
+            const skipAllBtn = document.createElement("button");
+            skipAllBtn.className = "btn sm ghost";
+            skipAllBtn.textContent = `رد همه (${pendingPeers.length})`;
+            skipAllBtn.addEventListener("click", () => {
+              for (const peer of pendingPeers) skipOne(peer);
+              toastMsg(`${pendingPeers.length} مورد رد شد`);
+              refreshAfterDecide();
+            });
+            actions.appendChild(skipAllBtn);
+          }
+        } else {
+          const label = document.createElement("span");
+          label.className = "status";
+          label.textContent = d.action === "accept" ? `پذیرفته: ${d.text}` : "رد شده";
+          actions.appendChild(label);
+
+          const undo = document.createElement("button");
+          undo.className = "btn sm ghost";
+          undo.textContent = "بازگشت";
+          undo.addEventListener("click", () => {
+            delete decisions[f.id];
+            refreshAfterDecide();
+          });
+          actions.appendChild(undo);
+        }
+
+        card.addEventListener("mouseenter", () => highlightHit(f.id, true));
+        card.addEventListener("mouseleave", () => highlightHit(f.id, false));
+        findingsEl.appendChild(card);
+      }
+    }
+
+    function highlightHit(id, on) {
+      const el = preview.querySelector(`[data-id="${id}"]`);
+      if (el) el.classList.toggle("active", on);
+      const card = findingsEl.querySelector(`.finding[data-id="${id}"]`);
+      if (card) card.classList.toggle("active", on);
+    }
+
+    function buildPreviewHtml() {
+      const text = originalText;
+      const sorted = [...findings].sort((a, b) => a.start - b.start);
+      let html = "";
+      let cursor = 0;
+      for (const f of sorted) {
+        if (f.start < cursor) continue;
+        html += escapeHtml(text.slice(cursor, f.start));
+        const d = decisions[f.id];
+        let cls = f.level === "curated" ? "safe" : "judge";
+        let content = f.surface;
+        if (d?.action === "accept") {
+          cls = "accepted";
+          content = d.text;
+        } else if (d?.action === "skip") {
+          cls = "skipped";
+        } else if (picks[f.id] && picks[f.id] !== f.surface) {
+          // show pending pick lightly? keep original until accept
+        }
+        html += `<span class="hit ${cls}" data-id="${f.id}" title="${escapeHtml(f.surface)} ← ${escapeHtml(pickFor(f) || "")}">${escapeHtml(content)}</span>`;
+        cursor = f.end;
+      }
+      html += escapeHtml(text.slice(cursor));
+      return html;
+    }
+
+    function showPreview() {
+      showingPreview = true;
+      source.style.display = "none";
+      preview.style.display = "block";
+      preview.innerHTML = buildPreviewHtml();
+      $("paneLabel").textContent = "پیش‌نمایش";
+      $("toggleView").textContent = "ویرایش متن";
+      $("toggleView").hidden = false;
+      preview.querySelectorAll(".hit").forEach((el) => {
+        el.addEventListener("click", () => {
+          const card = findingsEl.querySelector(`.finding[data-id="${el.dataset.id}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            card.classList.add("active");
+            setTimeout(() => card.classList.remove("active"), 900);
+          }
+        });
+      });
+    }
+
+    function showEditor() {
+      showingPreview = false;
+      preview.style.display = "none";
+      source.style.display = "block";
+      $("paneLabel").textContent = "متن";
+      $("toggleView").textContent = "پیش‌نمایش";
+    }
+
+    function applyChosen() {
+      const chosen = findings
+        .filter((f) => decisions[f.id]?.action === "accept")
+        .map((f) => ({ start: f.start, end: f.end, replacement: decisions[f.id].text }))
+        .sort((a, b) => b.start - a.start);
+
+      let out = originalText;
+      for (const c of chosen) {
+        out = out.slice(0, c.start) + c.replacement + out.slice(c.end);
+      }
+      source.value = out;
+      originalText = out;
+      findings = [];
+      decisions = {};
+      picks = {};
+      findingsEl.innerHTML = `<div class="empty">${chosen.length} جای‌گزینی اعمال شد. دوباره پویش کنید تا باقی‌مانده‌ها را ببینید.</div>`;
+      showEditor();
+      $("stats").hidden = true;
+      $("acceptSafe").hidden = true;
+      $("skipAll").hidden = true;
+      $("applyBtn").hidden = true;
+      $("copyBtn").hidden = false;
+      $("toggleView").hidden = true;
+      setStatus(`${chosen.length} اعمال شد`);
+      toastMsg("اعمال شد");
+    }
+
+    $("scanBtn").addEventListener("click", scan);
+    $("applyBtn").addEventListener("click", applyChosen);
+    $("acceptSafe").addEventListener("click", () => {
+      let n = 0;
+      for (const f of findings) {
+        if (f.level === "curated" && f.suggestions[0]) {
+          acceptOne(f, picks[f.id] || f.suggestions[0].text);
+          n += 1;
+        }
+      }
+      if (n) toastMsg(`${n} مورد امن پذیرفته شد`);
+      refreshAfterDecide();
+    });
+    $("skipAll").addEventListener("click", () => {
+      for (const f of findings) {
+        if (!isDone(f.id)) skipOne(f);
+      }
+      refreshAfterDecide();
+    });
+    $("loadDemo").addEventListener("click", () => {
+      source.value = DEMO;
+      showEditor();
+      toastMsg("نمونه بارگذاری شد");
+    });
+    $("toggleView").addEventListener("click", () => {
+      if (showingPreview) showEditor();
+      else if (findings.length) showPreview();
+    });
+    $("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(source.value);
+      toastMsg("کپی شد");
+    });
+    source.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        scan();
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -127,7 +127,11 @@ salsi apply article.md --diff           # settled replacements only
 salsi lookup سرور                       # what Pasban offers, and in which sense
 salsi domains
 salsi info
+salsi serve                             # local web UI → http://127.0.0.1:8765
 ```
+
+`serve` opens a small RTL editor: paste text, scan, accept/reject each hit,
+then apply. No extra dependencies — stdlib HTTP only.
 
 As a CI or pre-commit check:
 
